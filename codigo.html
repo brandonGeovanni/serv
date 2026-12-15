@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Inventario Hospitalario</title>
+
+    <link rel="stylesheet" href="codigo.css">
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+        defer>
+    </script>
+
+    <script type="module" src="codigo.js"></script>
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div class="logo">✚</div>
+        <div>
+            <h1>Sistema de Inventario Hospitalario</h1>
+            <p>Control y administración de equipos médicos</p>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="panel-acceso">
+            <div>
+                <h2>Acceso al sistema</h2>
+                <p>Genera códigos QR y consulta el inventario hospitalario.</p>
+            </div>
+            <div id="codigoAccesoQR" class="qr-acceso"></div>
+        </section>
+
+        <nav class="menu">
+            <button id="btnGenerar" class="activo" type="button">
+                Generar código
+            </button>
+
+            <button id="btnInformacion" type="button">
+                Mostrar información
+            </button>
+        </nav>
+
+        <section id="seccionGenerar" class="seccion">
+
+            <div class="titulo-seccion">
+                <h2>Generar código QR</h2>
+                <p>Accede para registrar un equipo hospitalario.</p>
+            </div>
+
+            <div id="login" class="tarjeta login">
+                <h3>Iniciar sesión</h3>
+
+                <label for="usuario">Usuario</label>
+                <input
+                    type="text"
+                    id="usuario"
+                    placeholder="Escribe tu usuario"
+                    autocomplete="username"
+                >
+
+                <label for="contrasena">Contraseña</label>
+                <input
+                    type="password"
+                    id="contrasena"
+                    placeholder="Escribe tu contraseña"
+                    autocomplete="current-password"
+                >
+
+                <button id="btnLogin" class="boton-principal" type="button">
+                    Iniciar sesión
+                </button>
+
+                <p id="mensajeLogin" class="mensaje"></p>
+            </div>
+
+            <div id="formularioInventario" class="tarjeta" hidden>
+
+                <div class="encabezado-formulario">
+                    <div>
+                        <h3>Registrar equipo</h3>
+                        <p>Completa los datos del equipo hospitalario.</p>
+                    </div>
+
+                    <button id="btnCerrarSesion" class="boton-secundario" type="button">
+                        Cerrar sesión
+                    </button>
+                </div>
+
+                <form id="formInventario">
+
+                    <div class="form-grid">
+
+                        <div class="campo">
+                            <label for="descripcion">Descripción del equipo *</label>
+                            <input
+                                type="text"
+                                id="descripcion"
+                                placeholder="Ej. Monitor de signos vitales"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo">
+                            <label for="numeroInventario">Número de inventario *</label>
+                            <input
+                                type="text"
+                                id="numeroInventario"
+                                placeholder="Ej. INV-001"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo">
+                            <label for="marca">Marca</label>
+                            <input
+                                type="text"
+                                id="marca"
+                                placeholder="Marca del equipo"
+                            >
+                        </div>
+
+                        <div class="campo">
+                            <label for="modelo">Modelo</label>
+                            <input
+                                type="text"
+                                id="modelo"
+                                placeholder="Modelo del equipo"
+                            >
+                        </div>
+
+                        <div class="campo">
+                            <label for="ubicacion">Ubicación</label>
+                            <input
+                                type="text"
+                                id="ubicacion"
+                                placeholder="Ej. Urgencias"
+                            >
+                        </div>
+
+                        <div class="campo">
+                            <label for="centroCostos">Centro de costos</label>
+                            <input
+                                type="text"
+                                id="centroCostos"
+                                placeholder="Centro de costos"
+                            >
+                        </div>
+
+                        <div class="campo campo-completo">
+                            <label for="comentarios">Comentarios</label>
+                            <textarea
+                                id="comentarios"
+                                rows="3"
+                                placeholder="Información adicional..."
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                    <button id="generar" class="boton-principal" type="submit">
+                        Generar y guardar código QR
+                    </button>
+
+                </form>
+
+                <p id="estado" class="mensaje"></p>
+
+                <div class="resultado-qr">
+                    <div id="codigoQR"></div>
+
+                    <button id="descargar" class="boton-descargar" type="button" disabled>
+                        Descargar código QR
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="seccionInformacion" class="seccion" hidden>
+
+            <div class="titulo-seccion">
+                <h2>Inventario registrado</h2>
+                <p>Consulta los equipos guardados en la base de datos.</p>
+            </div>
+
+            <div class="tarjeta">
+
+                <div class="buscador-inventario">
+                    <input
+                        type="text"
+                        id="buscarInventario"
+                        placeholder="Buscar por número de inventario..."
+                    >
+
+                    <button id="btnBuscar" class="boton-principal" type="button">
+                        Buscar
+                    </button>
+
+                    <button id="btnMostrarTodos" class="boton-secundario" type="button">
+                        Mostrar todos
+                    </button>
+                </div>
+
+                <p id="estadoBusqueda" class="mensaje"></p>
+
+                <div id="listaInformacion" class="lista-inventario">
+                    <p class="vacio">Cargando inventario...</p>
+                </div>
+
+            </div>
+
+            <div id="formularioEditar" class="tarjeta formulario-editar" hidden>
+
+                <h3>Editar equipo</h3>
+                <p>Modifica los datos y guarda los cambios.</p>
+
+                <form id="formEditar">
+
+                    <input type="hidden" id="editarId">
+
+                    <div class="form-grid">
+
+                        <div class="campo">
+                            <label for="editarDescripcion">Descripción *</label>
+                            <input type="text" id="editarDescripcion" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="editarNumero">Número de inventario *</label>
+                            <input type="text" id="editarNumero" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="editarMarca">Marca</label>
+                            <input type="text" id="editarMarca">
+                        </div>
+
+                        <div class="campo">
+                            <label for="editarModelo">Modelo</label>
+                            <input type="text" id="editarModelo">
+                        </div>
+
+                        <div class="campo">
+                            <label for="editarUbicacion">Ubicación</label>
+                            <input type="text" id="editarUbicacion">
+                        </div>
+
+                        <div class="campo">
+                            <label for="editarCentroCostos">Centro de costos</label>
+                            <input type="text" id="editarCentroCostos">
+                        </div>
+
+                        <div class="campo campo-completo">
+                            <label for="editarComentarios">Comentarios</label>
+                            <textarea id="editarComentarios" rows="3"></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="acciones-edicion">
+                        <button id="btnGuardarEdicion" class="boton-principal" type="submit">
+                            Guardar cambios
+                        </button>
+
+                        <button id="btnCancelarEdicion" class="boton-secundario" type="button">
+                            Cancelar
+                        </button>
+                    </div>
+
+                    <p id="estadoEdicion" class="mensaje"></p>
+
+                </form>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Sistema de Inventario Hospitalario</p>
+        <p>Control de equipos mediante códigos QR</p>
+    </footer>
+
+</body>
+</html>
